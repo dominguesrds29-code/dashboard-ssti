@@ -1098,3 +1098,44 @@ body.tv-mode .task-title,
 body.tv-mode .panel-header h2 {
     font-size: 1.04rem;
 }
+
+/* OVERLAY CAIU A CANETA (16:37) */
+.siren-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(0, 20, 50, 0.72);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.siren-overlay.hidden {
+    display: none;
+}
+
+.siren-card {
+    background: #0a2654;
+    border: 2px solid #38bdf8;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 540px;
+    width: 100%;
+}
+
+.siren-gif {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+}
+
+.siren-close-btn {
+    padding: 7px 22px;
+}

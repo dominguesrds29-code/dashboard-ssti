@@ -149,6 +149,14 @@ $currentUser = getCurrentUser();
 
     <div id="toast-container" class="toast-container"></div>
 
+    <!-- OVERLAY FIM DE EXPEDIENTE (16:37) -->
+    <div id="siren-overlay" class="siren-overlay hidden" role="dialog" aria-modal="true" aria-label="Caiu a Caneta">
+        <div class="siren-card">
+            <img src="assets/img/caiu_a_caneta.gif" alt="Caiu a Caneta!" class="siren-gif">
+            <button type="button" class="btn btn-primary siren-close-btn" id="siren-close">Fechar</button>
+        </div>
+    </div>
+
     <script>
         window.CURRENT_USER_NAME = <?= json_encode($currentUser['nome'] ?? '', JSON_UNESCAPED_UNICODE) ?>;
     </script>

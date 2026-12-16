@@ -104,7 +104,25 @@
         return json;
     }
 
-    // Relógio em tempo real
+    // Relógio em tempo real + disparo automático "Caiu a Caneta" às 16:37
+    function checkSirenSchedule(now) {
+        const overlay = $('#siren-overlay');
+        if (!overlay) return;
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        const dismissedKey = sessionStorage.getItem('ssti_siren_dismissed');
+
+        if (h === 16 && m === 37) {
+            if (dismissedKey !== todayKey && overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+            }
+        } else if (!overlay.classList.contains('hidden') && dismissedKey !== todayKey) {
+            // Fecha automaticamente ao terminar o minuto 16:37
+            overlay.classList.add('hidden');
+        }
+    }
+
     function updateClock() {
         const now = new Date();
         $('#live-clock').textContent = now.toLocaleTimeString('pt-BR');
@@ -115,6 +133,22 @@
             year: 'numeric',
         });
         $('#live-date').textContent = `São José dos Campos • ${dateStr}`;
+        checkSirenSchedule(now);
+    }
+
+    const sirenCloseBtn = $('#siren-close');
+    const sirenOverlay = $('#siren-overlay');
+    if (sirenCloseBtn && sirenOverlay) {
+        const dismissSiren = () => {
+            const now = new Date();
+            const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+            sessionStorage.setItem('ssti_siren_dismissed', todayKey);
+            sirenOverlay.classList.add('hidden');
+        };
+        sirenCloseBtn.addEventListener('click', dismissSiren);
+        sirenOverlay.addEventListener('click', e => {
+            if (e.target === sirenOverlay) dismissSiren();
+        });
     }
 
     // Modo TV
