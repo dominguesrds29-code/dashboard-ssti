@@ -15,6 +15,7 @@
         contactSearch: '',
         expandedTaskEvents: new Set(),
         tvMode: localStorage.getItem('ssti_tv_mode') === '1',
+        appVersion: null,
     };
 
     const $ = (sel, root = document) => root.querySelector(sel);
@@ -104,15 +105,15 @@
         return json;
     }
 
-    // Relógio em tempo real + disparo automático "Caiu a Caneta" (seg a sex, 16:50 por 5 min)
+    // Relógio em tempo real + disparo automático "Caiu a Caneta" (seg a sex, 16:53 por 5 min)
     function checkSirenSchedule(now) {
         const overlay = $('#siren-overlay');
         if (!overlay) return;
         const day = now.getDay(); // 1 = segunda ... 5 = sexta
         const isWeekday = day >= 1 && day <= 5;
         const totalMins = now.getHours() * 60 + now.getMinutes();
-        const inWindow = isWeekday && totalMins >= (16 * 60 + 50) && totalMins < (16 * 60 + 55);
-        const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+        const inWindow = isWeekday && totalMins >= (16 * 60 + 53) && totalMins < (16 * 60 + 58);
+        const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}_1653`;
         const dismissedKey = sessionStorage.getItem('ssti_siren_dismissed');
 
         if (inWindow) {
@@ -142,7 +143,7 @@
     if (sirenCloseBtn && sirenOverlay) {
         const dismissSiren = () => {
             const now = new Date();
-            const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+            const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}_1653`;
             sessionStorage.setItem('ssti_siren_dismissed', todayKey);
             sirenOverlay.classList.add('hidden');
         };
@@ -163,6 +164,13 @@
     async function loadDashboard(silent = false) {
         try {
             const data = await api(`api/dashboard.php?t=${Date.now()}`);
+            if (state.appVersion && data.app_version && state.appVersion !== data.app_version) {
+                window.location.reload();
+                return;
+            }
+            if (data.app_version) {
+                state.appVersion = data.app_version;
+            }
             state.data = data;
             renderAll();
         } catch (err) {

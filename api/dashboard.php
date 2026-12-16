@@ -107,6 +107,7 @@ try {
 
     sendJson([
         'ok' => true,
+        'app_version' => (string) (@filemtime(__DIR__ . '/../assets/js/app.js') ?: '1'),
         'server_time' => date('Y-m-d H:i:s'),
         'tasks' => $tasks,
         'contacts' => $contacts,
