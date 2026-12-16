@@ -15,13 +15,45 @@ INSERT INTO `task_events` (`task_id`, `author`, `event_text`, `created_at`) VALU
 (4, '3S Almeida', 'Backup verificado sem erros. Hash de integridade validado.', DATE_SUB(NOW(), INTERVAL 4 HOUR));
 
 INSERT INTO `contacts` (`name`, `sector`, `extension`, `phone`, `notes`, `is_favorite`) VALUES
-('Sala Técnica SSTI (Balcão)', 'SSTI', '4100', '(48) 3229-4100', 'Atendimento interno e chamados urgentes', 1),
-('Chefe da SSTI', 'SSTI', '4101', '(48) 99100-0101', 'Sobreaviso e aprovações', 1),
-('Sala de Equipamentos / Rack', 'Infraestrutura', '4105', '', 'Telefone interno do rack principal', 0),
-('Secretaria / Protocolo DTCEA-SJ', 'Administração', '4010', '(48) 3229-4010', 'Documentos e despachos', 0),
-('Sala de Operações (TORRE / APP)', 'Operações', '4200', '(48) 3229-4200', 'Prioridade máxima em falhas de link/rede', 1),
-('Suporte Regional TI (CINDACTA II)', 'Externo', '0800-41', '(41) 3251-5000', 'Abertura de chamado nível 2/3', 1),
-('Operadora Link Principal', 'Externo', '', '0800-770-1234', 'Contrato #DTCEA-SJ-01 - Informar circuito 99482', 0);
+-- COMANDO
+('CMT DO DTCEA-SJ', 'COMANDO', '6350', NULL, 'Cap Godoy', 1),
+('ASSIPACEA', 'COMANDO', '3452', NULL, "1S Erica / 1S Carlos\n1S Kelly Batalha", 0),
+
+-- SEÇÃO ADMINISTRATIVA
+('CHEFIA', 'SEÇÃO ADMINISTRATIVA', '4021', NULL, 'Ten Gláudio', 0),
+('SEC-SA', 'SEÇÃO ADMINISTRATIVA', '3412', NULL, "SO R/1 Milton\n2S João Paulo\nCB P. Corrêa\nS1 Borbonha\nS2 M. Vieira", 0),
+('PERMANÊNCIA', 'SEÇÃO ADMINISTRATIVA', '3415', NULL, '', 0),
+('SSIS', 'SEÇÃO ADMINISTRATIVA', '6377', NULL, "CB M Lima\nS2 Luiz Lopes\nS2 Esdras", 0),
+
+-- SEÇÃO OPERACIONAL
+('CHEFIA', 'SEÇÃO OPERACIONAL', '3038', NULL, 'Ten Luciano', 0),
+('SEC-SO', 'SEÇÃO OPERACIONAL', '3499', NULL, "SO Ingrid / 1S Taís\n2S Marcele Diléo\n2S Ana Pompeo\nS2 Thomaz", 0),
+('SIATO', 'SEÇÃO OPERACIONAL', '3413', NULL, "1S Munique\n1S Beatriz\n2S Alessandra", 0),
+('EMS-1/CMA-2', 'SEÇÃO OPERACIONAL', '3414', NULL, 'SO Fonteneles', 0),
+('PLANO DE VOO DA SALA AIS', 'SEÇÃO OPERACIONAL', '3399', NULL, '', 0),
+('SALA AIS', 'SEÇÃO OPERACIONAL', '4017', NULL, 'SO Leite', 0),
+('TORRE DE CONTROLE (TWR)', 'SEÇÃO OPERACIONAL', '3411 / 3496 / 4016', NULL, '', 1),
+
+-- SEÇÃO TÉCNICA
+('CHEFIA', 'SEÇÃO TÉCNICA', '4021', NULL, 'Ten Gláudio', 0),
+('ELETRÔNICA', 'SEÇÃO TÉCNICA', '4019', NULL, "SO Alex / SO Michely\n1S Bianca\n1S Bruno Silva\nS2 Azuma", 0),
+('ELETRÔNICA', 'SEÇÃO TÉCNICA', '4018', NULL, "SO Beckmman\n1S Ramos", 0),
+('ELÉTRICA', 'SEÇÃO TÉCNICA', '4020', NULL, "1S Nogueira\n2S Alex Ramos\n2S Marrani\n3S Ana Flávia\nS1 Luan", 0),
+('SUPRIMENTO', 'SEÇÃO TÉCNICA', '3416', NULL, "2S Mayse\nS1 G.Miranda", 0),
+('SSTI', 'SEÇÃO TÉCNICA', "3079\n6378", NULL, "SO Pereira\nSO Domingues\nSO R/1 Claudionor\nS2 G. Cândido", 1),
+
+-- RAMAIS ÚTEIS
+('APOIO AO RANCHO', 'RAMAIS ÚTEIS', '3397 / 6098', NULL, '', 0),
+('CHEFIA ELÉTRICA DCTA', 'RAMAIS ÚTEIS', '3304', NULL, '', 0),
+('CHEFIA GARAGEM GAP-SJ', 'RAMAIS ÚTEIS', '3158 / 3154', NULL, '', 0),
+('COMISSARIA RANCHO', 'RAMAIS ÚTEIS', '3107', NULL, '', 0),
+('COMISSARIA', 'RAMAIS ÚTEIS', '3107', NULL, '', 0),
+('GABINETE DG', 'RAMAIS ÚTEIS', '6685', NULL, '', 0),
+('GSD CMT', 'RAMAIS ÚTEIS', '6092', NULL, '', 0),
+('GUARDA', 'RAMAIS ÚTEIS', '3030 / 6090', NULL, '', 0),
+('HTO', 'RAMAIS ÚTEIS', '4082', NULL, '', 0),
+('ODONTO', 'RAMAIS ÚTEIS', '3386', NULL, '', 0),
+('OPERAÇÕES', 'RAMAIS ÚTEIS', '3069 / 3040', NULL, '', 0);
 
 INSERT INTO `vacations` (`military_name`, `leave_type`, `start_date`, `end_date`, `notes`) VALUES
 ('1S Mendes', 'ferias', DATE_SUB(CURDATE(), INTERVAL 5 DAY), DATE_ADD(CURDATE(), INTERVAL 10 DAY), '1º Período (15 dias) - Contato apenas emergência'),

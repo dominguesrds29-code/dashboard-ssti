@@ -137,7 +137,6 @@
 
     function renderAll() {
         renderTasks();
-        renderInfra();
         renderNotices();
         renderLinks();
         renderVacations();
@@ -225,29 +224,6 @@
         }).join('');
     }
 
-    function renderInfra() {
-        const container = $('#infra-list');
-        const items = state.data.infra_services || [];
-        if (items.length === 0) {
-            container.innerHTML = '<div class="empty-state">Nenhum serviço cadastrado.</div>';
-            return;
-        }
-        container.innerHTML = items.map(item => `
-            <div class="infra-item">
-                <div class="infra-top">
-                    <span class="infra-name">${escapeHtml(item.name)}</span>
-                    <div style="display:flex;align-items:center;gap:4px;">
-                        <button type="button" class="infra-status-btn badge-${escapeHtml(item.status)} btn-cycle-infra" data-id="${item.id}" data-status="${escapeHtml(item.status)}" title="Clique para alternar status">
-                            ${INFRA_LABELS[item.status] || item.status}
-                        </button>
-                        <button type="button" class="btn-icon edit-only btn-delete-infra" data-id="${item.id}" title="Remover">&times;</button>
-                    </div>
-                </div>
-                <div class="infra-details">${escapeHtml(item.category)}${item.details ? ` • ${escapeHtml(item.details)}` : ''}</div>
-            </div>
-        `).join('');
-    }
-
     function renderNotices() {
         const container = $('#notices-list');
         const items = state.data.notices || [];
@@ -317,6 +293,47 @@
         }).join('');
     }
 
+    function renderRamalNumbers(ext, phone) {
+        const parts = [];
+        if (ext) {
+            String(ext).split(/\r?\n/).forEach(line => {
+                const clean = line.trim();
+                if (clean) {
+                    parts.push(`<button type="button" class="ramal-num copy-chip-btn" data-copy="${escapeHtml(clean)}" title="Copiar ramal">${escapeHtml(clean)}</button>`);
+                }
+            });
+        }
+        if (phone) {
+            parts.push(`<button type="button" class="ramal-num copy-chip-btn" data-copy="${escapeHtml(phone)}" title="Copiar telefone">${escapeHtml(phone)}</button>`);
+        }
+        return parts.join('');
+    }
+
+    function renderRamalBox(title, list) {
+        if (!list || list.length === 0) return '';
+        return `
+            <div class="ramal-box">
+                <div class="ramal-box-header">${escapeHtml(title)}</div>
+                <div class="ramal-box-body">
+                    ${list.map(c => `
+                        <div class="ramal-entry">
+                            <div class="ramal-entry-left">
+                                <div class="ramal-sub">${escapeHtml(c.name)}</div>
+                                ${c.notes ? `<div class="ramal-people">${escapeHtml(c.notes)}</div>` : ''}
+                            </div>
+                            <div class="ramal-entry-right">
+                                <div class="ramal-entry-actions">
+                                    <div>${renderRamalNumbers(c.extension, c.phone)}</div>
+                                    <button type="button" class="btn-icon edit-only btn-delete-contact" data-id="${c.id}" title="Remover">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
     function renderContacts() {
         const container = $('#contacts-list');
         const q = state.contactSearch.trim().toLowerCase();
@@ -326,23 +343,53 @@
         });
 
         if (items.length === 0) {
-            container.innerHTML = '<div class="empty-state">Nenhum contato encontrado.</div>';
+            container.innerHTML = '<div class="empty-state">Nenhum ramal encontrado.</div>';
             return;
         }
 
-        container.innerHTML = items.map(c => `
-            <div class="contact-row">
-                <div class="contact-info">
-                    <div class="contact-name">${c.is_favorite ? '★ ' : ''}${escapeHtml(c.name)}</div>
-                    <div class="contact-meta">${escapeHtml(c.sector)}${c.notes ? ` • ${escapeHtml(c.notes)}` : ''}</div>
-                </div>
-                <div class="contact-numbers">
-                    ${c.extension ? `<button type="button" class="copy-chip" data-copy="${escapeHtml(c.extension)}" title="Copiar ramal">Ramal ${escapeHtml(c.extension)}</button>` : ''}
-                    ${c.phone ? `<button type="button" class="copy-chip" data-copy="${escapeHtml(c.phone)}" title="Copiar telefone">${escapeHtml(c.phone)}</button>` : ''}
-                    <button type="button" class="btn-icon edit-only btn-delete-contact" data-id="${c.id}" title="Remover">&times;</button>
+        const groups = {};
+        items.forEach(c => {
+            const sec = (c.sector || 'OUTROS').toUpperCase();
+            if (!groups[sec]) groups[sec] = [];
+            groups[sec].push(c);
+        });
+
+        const col1 = renderRamalBox('COMANDO', groups['COMANDO']) + renderRamalBox('SEÇÃO ADMINISTRATIVA', groups['SEÇÃO ADMINISTRATIVA']);
+        const col2 = renderRamalBox('SEÇÃO OPERACIONAL', groups['SEÇÃO OPERACIONAL']);
+        const col3 = renderRamalBox('SEÇÃO TÉCNICA', groups['SEÇÃO TÉCNICA']);
+
+        const known = new Set(['COMANDO', 'SEÇÃO ADMINISTRATIVA', 'SEÇÃO OPERACIONAL', 'SEÇÃO TÉCNICA', 'RAMAIS ÚTEIS']);
+        const extraBoxes = Object.entries(groups)
+            .filter(([sec]) => !known.has(sec))
+            .map(([sec, list]) => renderRamalBox(sec, list))
+            .join('');
+
+        const uteis = groups['RAMAIS ÚTEIS'] || [];
+        const uteisHtml = uteis.length ? `
+            <div class="ramal-box">
+                <div class="ramal-box-header">RAMAIS ÚTEIS</div>
+                <div class="ramais-uteis-grid">
+                    ${uteis.map(c => `
+                        <div class="ramal-util-item">
+                            <span class="ramal-util-name">${escapeHtml(c.name)}</span>
+                            <span class="ramal-entry-actions">
+                                ${renderRamalNumbers(c.extension, c.phone)}
+                                <button type="button" class="btn-icon edit-only btn-delete-contact" data-id="${c.id}" title="Remover">&times;</button>
+                            </span>
+                        </div>
+                    `).join('')}
                 </div>
             </div>
-        `).join('');
+        ` : '';
+
+        container.innerHTML = `
+            <div class="ramais-columns">
+                <div class="ramais-col-stack">${col1}</div>
+                <div class="ramais-col-stack">${col2}</div>
+                <div class="ramais-col-stack">${col3}${extraBoxes}</div>
+            </div>
+            ${uteisHtml}
+        `;
     }
 
     // Modal helper
@@ -437,41 +484,6 @@
         });
     }
 
-    function openNewInfraModal() {
-        openModal('Novo Serviço / Infraestrutura', `
-            <div class="form-group">
-                <label>Nome do Serviço / Equipamento *</label>
-                <input class="input" name="name" required placeholder="Ex: Link Satélite Contingência">
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label>Categoria</label>
-                    <select class="select" name="category">
-                        <option value="Rede">Rede</option>
-                        <option value="Servidor">Servidor</option>
-                        <option value="Impressora">Impressora</option>
-                        <option value="Sistema">Sistema</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Status</label>
-                    <select class="select" name="status">
-                        <option value="operacional">Operacional</option>
-                        <option value="atencao">Atenção</option>
-                        <option value="critico">Crítico</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Observações</label>
-                <input class="input" name="details" placeholder="Ex: Latência normal / Em manutenção">
-            </div>
-        `, async payload => {
-            await api('api/infra.php', 'POST', payload);
-            showToast('Serviço adicionado!');
-        });
-    }
-
     function openNewNoticeModal() {
         openModal('Novo Aviso / Recado', `
             <div class="form-group">
@@ -559,39 +571,40 @@
     }
 
     function openNewContactModal() {
-        openModal('Novo Telefone / Ramal', `
+        openModal('Novo Ramal — DTCEA-SJ', `
             <div class="form-group">
-                <label>Nome / Setor *</label>
-                <input class="input" name="name" required placeholder="Ex: Sala Técnica SSTI">
+                <label>Subseção / Local *</label>
+                <input class="input" name="name" required placeholder="Ex: SSTI, SEC-SA, GUARDA">
             </div>
             <div class="form-row">
                 <div class="form-group">
-                    <label>Setor / Categoria</label>
-                    <input class="input" name="sector" value="SSTI">
+                    <label>Grupo / Seção</label>
+                    <select class="select" name="sector">
+                        <option value="SEÇÃO TÉCNICA">SEÇÃO TÉCNICA</option>
+                        <option value="SEÇÃO OPERACIONAL">SEÇÃO OPERACIONAL</option>
+                        <option value="SEÇÃO ADMINISTRATIVA">SEÇÃO ADMINISTRATIVA</option>
+                        <option value="COMANDO">COMANDO</option>
+                        <option value="RAMAIS ÚTEIS">RAMAIS ÚTEIS</option>
+                    </select>
                 </div>
                 <div class="form-group">
-                    <label>Ramal</label>
-                    <input class="input" name="extension" placeholder="Ex: 4100">
+                    <label>Ramal(is)</label>
+                    <input class="input" name="extension" placeholder="Ex: 3079 / 6378">
                 </div>
             </div>
             <div class="form-group">
-                <label>Telefone / Celular</label>
-                <input class="input" name="phone" placeholder="Ex: (48) 3229-4100">
-            </div>
-            <div class="form-group">
-                <label>Observações</label>
-                <input class="input" name="notes" placeholder="Ex: Sobreaviso / Contrato">
+                <label>Militares / Efetivo (1 por linha, opcional)</label>
+                <textarea class="textarea" name="notes" rows="3" placeholder="Ex:&#10;SO Pereira&#10;SO Domingues"></textarea>
             </div>
         `, async payload => {
             await api('api/contacts.php', 'POST', payload);
-            showToast('Contato adicionado!');
+            showToast('Ramal adicionado!');
         });
     }
 
     // Event Listeners Globais
     $('#btn-new-task').addEventListener('click', openNewTaskModal);
     $('#btn-new-task-inline').addEventListener('click', openNewTaskModal);
-    $('#btn-new-infra').addEventListener('click', openNewInfraModal);
     $('#btn-new-notice').addEventListener('click', openNewNoticeModal);
     $('#btn-new-link').addEventListener('click', openNewLinkModal);
     $('#btn-new-vacation').addEventListener('click', openNewVacationModal);
@@ -632,36 +645,20 @@
             return;
         }
 
-        const copyBtn = e.target.closest('.copy-chip');
+        const copyBtn = e.target.closest('.copy-chip, .copy-chip-btn');
         if (copyBtn) {
             const text = copyBtn.dataset.copy;
             try {
                 await navigator.clipboard.writeText(text);
                 showToast(`Copiado: ${text}`);
             } catch {
-                showToast(`Número: ${text}`);
-            }
-            return;
-        }
-
-        const cycleInfra = e.target.closest('.btn-cycle-infra');
-        if (cycleInfra) {
-            if (state.tvMode) return;
-            const order = ['operacional', 'atencao', 'critico'];
-            const curr = cycleInfra.dataset.status;
-            const next = order[(order.indexOf(curr) + 1) % order.length];
-            try {
-                await api('api/infra.php', 'PUT', { id: Number(cycleInfra.dataset.id), status: next });
-                await loadDashboard(true);
-            } catch (err) {
-                showToast(err.message);
+                showToast(`Ramal: ${text}`);
             }
             return;
         }
 
         const delMap = [
             ['.btn-delete-task', 'api/tasks.php', 'Excluir esta tarefa e todos os seus eventos?'],
-            ['.btn-delete-infra', 'api/infra.php', 'Remover este serviço?'],
             ['.btn-delete-notice', 'api/notices.php', 'Remover este aviso?'],
             ['.btn-delete-link', 'api/quick_links.php', 'Remover este link?'],
             ['.btn-delete-vacation', 'api/vacations.php', 'Remover este período?'],

@@ -85,42 +85,44 @@ $currentUser = getCurrentUser();
             </div>
         </section>
 
-        <!-- COLUNA DIREITA: INFRA + AVISOS/LINKS + (FÉRIAS | TELEFONES) -->
+        <!-- COLUNA DIREITA: RAMAIS DTCEA-SJ + (AVISOS/LINKS | FÉRIAS) -->
         <aside class="col-right">
-            <!-- 1. INFRAESTRUTURA / SERVIÇOS -->
-            <section class="panel panel-infra">
-                <div class="panel-header">
-                    <div>
-                        <h2>Status de Infraestrutura</h2>
-                        <p class="panel-sub">Clique no status para alternar rapidamente</p>
+            <!-- 1. RAMAIS DTCEA-SJ (SEM LOGO) -->
+            <section class="panel panel-ramais">
+                <div class="ramais-banner">
+                    <div class="ramais-banner-text">
+                        <h2>RAMAIS DTCEA-SJ</h2>
+                        <span>Destacamento de Controle do Espaço Aéreo de São José dos Campos</span>
                     </div>
-                    <button type="button" class="btn btn-sm btn-ghost edit-only" id="btn-new-infra">+ Serviço</button>
+                    <div class="ramais-banner-actions">
+                        <input type="search" id="contact-search" class="input input-sm ramais-search" placeholder="Buscar ramal, setor ou militar...">
+                        <button type="button" class="btn-header edit-only" id="btn-new-contact">+ Ramal</button>
+                    </div>
                 </div>
-                <div id="infra-list" class="infra-grid custom-scrollbar"></div>
+                <div id="contacts-list" class="ramais-board custom-scrollbar"></div>
             </section>
 
-            <!-- 2. QUADRO DE AVISOS E LINKS RÁPIDOS -->
-            <section class="panel panel-notices">
-                <div class="panel-header">
-                    <div>
-                        <h2>Quadro de Avisos e Links Rápidos</h2>
-                    </div>
-                    <div class="panel-actions edit-only">
-                        <button type="button" class="btn btn-sm btn-ghost" id="btn-new-notice">+ Aviso</button>
-                        <button type="button" class="btn btn-sm btn-ghost" id="btn-new-link">+ Link</button>
-                    </div>
-                </div>
-                <div class="notices-scroll custom-scrollbar">
-                    <div id="notices-list" class="notices-list"></div>
-                    <div class="links-wrap">
-                        <div class="links-header">Links Rápidos</div>
-                        <div id="links-list" class="links-grid"></div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. LINHA INFERIOR: FÉRIAS E TELEFONES LADO A LADO -->
+            <!-- 2. LINHA INFERIOR: QUADRO DE AVISOS E FÉRIAS LADO A LADO -->
             <div class="bottom-split">
+                <section class="panel panel-half">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Quadro de Avisos e Links Rápidos</h2>
+                        </div>
+                        <div class="panel-actions edit-only">
+                            <button type="button" class="btn btn-sm btn-ghost" id="btn-new-notice">+ Aviso</button>
+                            <button type="button" class="btn btn-sm btn-ghost" id="btn-new-link">+ Link</button>
+                        </div>
+                    </div>
+                    <div class="notices-scroll custom-scrollbar">
+                        <div id="notices-list" class="notices-list"></div>
+                        <div class="links-wrap">
+                            <div class="links-header">Links Rápidos</div>
+                            <div id="links-list" class="links-grid"></div>
+                        </div>
+                    </div>
+                </section>
+
                 <section class="panel panel-half">
                     <div class="panel-header">
                         <div>
@@ -129,19 +131,6 @@ $currentUser = getCurrentUser();
                         <button type="button" class="btn btn-sm btn-ghost edit-only" id="btn-new-vacation">+ Período</button>
                     </div>
                     <div id="vacations-list" class="vacations-list custom-scrollbar"></div>
-                </section>
-
-                <section class="panel panel-half">
-                    <div class="panel-header">
-                        <div>
-                            <h2>Telefones e Ramais</h2>
-                        </div>
-                        <button type="button" class="btn btn-sm btn-ghost edit-only" id="btn-new-contact">+ Contato</button>
-                    </div>
-                    <div class="toolbar toolbar-compact">
-                        <input type="search" id="contact-search" class="input input-sm" placeholder="Buscar nome, setor ou ramal...">
-                    </div>
-                    <div id="contacts-list" class="contacts-list custom-scrollbar"></div>
                 </section>
             </div>
         </aside>
