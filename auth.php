@@ -28,6 +28,7 @@ function getAuthDbConnection(): PDO
     $pass = envValue('AUTH_DB_PASSWORD', DB_PASS);
 
     $senhasTentativas = array_unique([$pass, '@dm1nSJ-D4t4b@53', 'root', 'website', '']);
+    $lastError = '';
 
     foreach ($senhasTentativas as $senha) {
         try {
@@ -43,11 +44,12 @@ function getAuthDbConnection(): PDO
             );
             return $authDb;
         } catch (PDOException $e) {
+            $lastError = $e->getMessage();
             continue;
         }
     }
 
-    throw new PDOException("Não foi possível conectar à base de autenticação MySQL ($name).");
+    throw new PDOException("Não foi possível conectar à base de autenticação MySQL ($name em $host:$port como $user). Detalhe: $lastError");
 }
 
 function sanitizeAuth(string $data): string

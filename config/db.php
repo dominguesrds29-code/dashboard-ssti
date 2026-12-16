@@ -1,20 +1,21 @@
 <?php
 /**
  * Configuração de conexão PDO com o MySQL (XAMPP / Produção).
- * Carrega variáveis de ambiente a partir do arquivo .env (padrão SECSA).
+ * Carrega variáveis de ambiente do .env local ou dos projetos irmãos (padrão SECSA).
  */
 
 declare(strict_types=1);
 
-function carregarEnv(string $caminho): bool
+function parseEnvFile(string $caminho): array
 {
     if (!is_file($caminho)) {
-        return false;
+        return [];
     }
     $linhas = file($caminho, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     if ($linhas === false) {
-        return false;
+        return [];
     }
+    $vars = [];
     foreach ($linhas as $linha) {
         $linha = trim($linha);
         if ($linha === '' || strpos($linha, '#') === 0) {
@@ -24,12 +25,22 @@ function carregarEnv(string $caminho): bool
         if (count($partes) === 2) {
             $nome = trim($partes[0]);
             $valor = trim(trim($partes[1]), "\"'");
-            putenv("$nome=$valor");
-            $_ENV[$nome] = $valor;
-            $_SERVER[$nome] = $valor;
+            $vars[$nome] = $valor;
         }
     }
-    return true;
+    return $vars;
+}
+
+function applyEnvVars(array $vars, bool $overwrite = false): void
+{
+    foreach ($vars as $nome => $valor) {
+        if (!$overwrite && (getenv($nome) !== false || isset($_ENV[$nome]))) {
+            continue;
+        }
+        putenv("$nome=$valor");
+        $_ENV[$nome] = $valor;
+        $_SERVER[$nome] = $valor;
+    }
 }
 
 function envValue(string $key, string $default = ''): string
@@ -47,14 +58,41 @@ function envValue(string $key, string $default = ''): string
     return $default;
 }
 
-$possiveisEnv = [
-    __DIR__ . '/../.env',
+// 1. Carrega .env próprio do dashboard-ssti (se existir)
+$localEnv = parseEnvFile(__DIR__ . '/../.env');
+if ($localEnv !== []) {
+    applyEnvVars($localEnv, true);
+}
+
+// 2. Fallback para .env dos sistemas irmãos (mesmos caminhos do dashboad-secsa/auth.php)
+$siblingEnvPaths = [
+    __DIR__ . '/../../ctr_efetivo/public/.env',
+    __DIR__ . '/../../ctr_efetivo/.env',
+    __DIR__ . '/../../efetivosj/.env',
     dirname(__DIR__, 2) . '/.env',
 ];
-foreach ($possiveisEnv as $envPath) {
-    if (carregarEnv($envPath)) {
-        break;
+
+foreach ($siblingEnvPaths as $envPath) {
+    $siblingVars = parseEnvFile($envPath);
+    if ($siblingVars === []) {
+        continue;
     }
+    // Preenche AUTH_DB_* a partir do sistema de efetivo caso não definido no .env local
+    $authMap = [
+        'AUTH_DB_HOST' => $siblingVars['DB_HOST'] ?? null,
+        'AUTH_DB_PORT' => $siblingVars['DB_PORT'] ?? null,
+        'AUTH_DB_DATABASE' => $siblingVars['DB_DATABASE'] ?? null,
+        'AUTH_DB_USERNAME' => $siblingVars['DB_USERNAME'] ?? null,
+        'AUTH_DB_PASSWORD' => $siblingVars['DB_PASSWORD'] ?? null,
+    ];
+    applyEnvVars(array_filter($authMap, static fn($v) => $v !== null), false);
+
+    // Se não houver .env próprio no dashboard-ssti, herda também host/porta/usuário/senha do servidor
+    if ($localEnv === []) {
+        unset($siblingVars['DB_DATABASE']); // Mantém dashboard_ssti como banco padrão do painel
+        applyEnvVars($siblingVars, false);
+    }
+    break;
 }
 
 date_default_timezone_set(envValue('APP_TIMEZONE', 'America/Sao_Paulo'));
