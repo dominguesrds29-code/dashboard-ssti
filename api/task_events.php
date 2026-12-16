@@ -4,9 +4,9 @@ declare(strict_types=1);
 require_once __DIR__ . '/helpers.php';
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$pdo = getDb();
 
 try {
+    $pdo = getDb();
     if ($method === 'POST') {
         $body = getJsonBody();
         $taskId = (int) ($body['task_id'] ?? 0);

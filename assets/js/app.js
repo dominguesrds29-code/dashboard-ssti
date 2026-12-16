@@ -91,9 +91,15 @@
             opts.body = JSON.stringify(body);
         }
         const res = await fetch(url, opts);
-        const json = await res.json();
-        if (!res.ok || !json.ok) {
-            throw new Error(json.error || 'Erro na comunicação com o servidor');
+        const text = await res.text();
+        let json;
+        try {
+            json = text ? JSON.parse(text) : null;
+        } catch {
+            throw new Error(`Erro HTTP ${res.status}: resposta inválida do servidor.`);
+        }
+        if (!res.ok || !json || !json.ok) {
+            throw new Error((json && json.error) || `Erro HTTP ${res.status} na comunicação com o servidor.`);
         }
         return json;
     }
