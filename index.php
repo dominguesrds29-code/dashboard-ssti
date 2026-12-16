@@ -11,7 +11,7 @@ $currentUser = getCurrentUser();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DTCEA-SJ | Painel Operacional SSTI</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=<?= @filemtime(__DIR__ . '/assets/css/style.css') ?: 1 ?>">
 </head>
 <body>
     <!-- CABEÇALHO INSTITUCIONAL FAB / DTCEA-SJ -->
@@ -152,7 +152,7 @@ $currentUser = getCurrentUser();
     <!-- OVERLAY FIM DE EXPEDIENTE (16:37) -->
     <div id="siren-overlay" class="siren-overlay hidden" role="dialog" aria-modal="true" aria-label="Caiu a Caneta">
         <div class="siren-card">
-            <img src="assets/img/caiu_a_caneta.gif" alt="Caiu a Caneta!" class="siren-gif">
+            <img src="assets/img/caiu_a_caneta.gif?v=<?= @filemtime(__DIR__ . '/assets/img/caiu_a_caneta.gif') ?: 1 ?>" alt="Caiu a Caneta!" class="siren-gif">
             <button type="button" class="btn btn-primary siren-close-btn" id="siren-close">Fechar</button>
         </div>
     </div>
@@ -160,6 +160,6 @@ $currentUser = getCurrentUser();
     <script>
         window.CURRENT_USER_NAME = <?= json_encode($currentUser['nome'] ?? '', JSON_UNESCAPED_UNICODE) ?>;
     </script>
-    <script src="assets/js/app.js"></script>
+    <script src="assets/js/app.js?v=<?= @filemtime(__DIR__ . '/assets/js/app.js') ?: 1 ?>"></script>
 </body>
 </html>
