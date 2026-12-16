@@ -104,21 +104,22 @@
         return json;
     }
 
-    // Relógio em tempo real + disparo automático "Caiu a Caneta" às 16:37
+    // Relógio em tempo real + disparo automático "Caiu a Caneta" (seg a sex, 16:39 por 5 min)
     function checkSirenSchedule(now) {
         const overlay = $('#siren-overlay');
         if (!overlay) return;
-        const h = now.getHours();
-        const m = now.getMinutes();
+        const day = now.getDay(); // 1 = segunda ... 5 = sexta
+        const isWeekday = day >= 1 && day <= 5;
+        const totalMins = now.getHours() * 60 + now.getMinutes();
+        const inWindow = isWeekday && totalMins >= (16 * 60 + 39) && totalMins < (16 * 60 + 44);
         const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
         const dismissedKey = sessionStorage.getItem('ssti_siren_dismissed');
 
-        if (h === 16 && m === 37) {
+        if (inWindow) {
             if (dismissedKey !== todayKey && overlay.classList.contains('hidden')) {
                 overlay.classList.remove('hidden');
             }
-        } else if (!overlay.classList.contains('hidden') && dismissedKey !== todayKey) {
-            // Fecha automaticamente ao terminar o minuto 16:37
+        } else if (!overlay.classList.contains('hidden')) {
             overlay.classList.add('hidden');
         }
     }
