@@ -61,7 +61,7 @@ $currentUser = getCurrentUser();
         <section class="panel panel-tasks">
             <div class="panel-header">
                 <div>
-                    <h2>Tarefas a Realizar &amp; Últimos Eventos</h2>
+                    <h2>Tarefas a Realizar e Últimos Eventos</h2>
                     <p class="panel-sub">Demandas da Subseção de Tecnologia da Informação com histórico recente</p>
                 </div>
                 <div class="panel-actions edit-only">
@@ -103,7 +103,7 @@ $currentUser = getCurrentUser();
             <section class="panel panel-notices">
                 <div class="panel-header">
                     <div>
-                        <h2>Quadro de Avisos &amp; Links Rápidos</h2>
+                        <h2>Quadro de Avisos e Links Rápidos</h2>
                     </div>
                     <div class="panel-actions edit-only">
                         <button type="button" class="btn btn-sm btn-ghost" id="btn-new-notice">+ Aviso</button>
@@ -124,7 +124,7 @@ $currentUser = getCurrentUser();
                 <section class="panel panel-half">
                     <div class="panel-header">
                         <div>
-                            <h2>Férias &amp; Afastamentos</h2>
+                            <h2>Férias e Afastamentos</h2>
                         </div>
                         <button type="button" class="btn btn-sm btn-ghost edit-only" id="btn-new-vacation">+ Período</button>
                     </div>
@@ -134,7 +134,7 @@ $currentUser = getCurrentUser();
                 <section class="panel panel-half">
                     <div class="panel-header">
                         <div>
-                            <h2>Telefones &amp; Ramais</h2>
+                            <h2>Telefones e Ramais</h2>
                         </div>
                         <button type="button" class="btn btn-sm btn-ghost edit-only" id="btn-new-contact">+ Contato</button>
                     </div>
