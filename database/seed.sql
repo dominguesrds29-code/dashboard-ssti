@@ -1,18 +1,28 @@
 USE `dashboard_ssti`;
 
 INSERT INTO `tasks` (`title`, `description`, `status`, `priority`, `assignee`, `due_date`) VALUES
-('Substituição de Switch Core - Sala Técnica', 'Migrar portas críticas da VLAN de operação para o novo switch gerenciável e validar redundância.', 'em_andamento', 'urgente', '2S Oliveira', DATE_ADD(CURDATE(), INTERVAL 2 DAY)),
-('Atualização de Antivírus nas Estações ADM', 'Verificar estações que não reportaram ao console nos últimos 7 dias e forçar atualização de assinaturas.', 'pendente', 'alta', '3S Santos', DATE_ADD(CURDATE(), INTERVAL 4 DAY)),
-('Manutenção Preventiva Impressora Multifuncional', 'Limpeza de roletes e verificação de cilindro na impressora do protocolo/secretaria.', 'aguardando', 'media', 'CB Ferreira', DATE_ADD(CURDATE(), INTERVAL 5 DAY)),
+('Substituição de Switch Core - Sala Técnica', 'Migrar portas críticas da VLAN de operação para o novo switch gerenciável e validar redundância.', 'em_andamento', 'urgente', '2S Oliveira', DATE_ADD(CURDATE(), INTERVAL 2 DAY));
+SET @task1 = LAST_INSERT_ID();
+
+INSERT INTO `tasks` (`title`, `description`, `status`, `priority`, `assignee`, `due_date`) VALUES
+('Atualização de Antivírus nas Estações ADM', 'Verificar estações que não reportaram ao console nos últimos 7 dias e forçar atualização de assinaturas.', 'pendente', 'alta', '3S Santos', DATE_ADD(CURDATE(), INTERVAL 4 DAY));
+SET @task2 = LAST_INSERT_ID();
+
+INSERT INTO `tasks` (`title`, `description`, `status`, `priority`, `assignee`, `due_date`) VALUES
+('Manutenção Preventiva Impressora Multifuncional', 'Limpeza de roletes e verificação de cilindro na impressora do protocolo/secretaria.', 'aguardando', 'media', 'CB Ferreira', DATE_ADD(CURDATE(), INTERVAL 5 DAY));
+SET @task3 = LAST_INSERT_ID();
+
+INSERT INTO `tasks` (`title`, `description`, `status`, `priority`, `assignee`, `due_date`) VALUES
 ('Revisão de Backup Semanal NAS', 'Conferir logs de integridade do backup incremental e testar restauração de amostra.', 'concluida', 'baixa', '3S Almeida', CURDATE());
+SET @task4 = LAST_INSERT_ID();
 
 INSERT INTO `task_events` (`task_id`, `author`, `event_text`, `created_at`) VALUES
-(1, '2S Oliveira', 'Switch novo configurado em bancada com as VLANs 10, 20 e 99.', DATE_SUB(NOW(), INTERVAL 2 DAY)),
-(1, '3S Santos', 'Cabos patch cord Cat6A etiquetados e separados para a janela de manutenção.', DATE_SUB(NOW(), INTERVAL 18 HOUR)),
-(1, '2S Oliveira', 'Janela de corte alinhada com a Chefia para amanhã às 13h30.', DATE_SUB(NOW(), INTERVAL 2 HOUR)),
-(2, '3S Santos', 'Levantadas 6 estações offline no console central.', DATE_SUB(NOW(), INTERVAL 1 DAY)),
-(3, 'CB Ferreira', 'Aguardando chegada do kit de manutenção solicitado ao almoxarifado.', DATE_SUB(NOW(), INTERVAL 3 DAY)),
-(4, '3S Almeida', 'Backup verificado sem erros. Hash de integridade validado.', DATE_SUB(NOW(), INTERVAL 4 HOUR));
+(@task1, '2S Oliveira', 'Switch novo configurado em bancada com as VLANs 10, 20 e 99.', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(@task1, '3S Santos', 'Cabos patch cord Cat6A etiquetados e separados para a janela de manutenção.', DATE_SUB(NOW(), INTERVAL 18 HOUR)),
+(@task1, '2S Oliveira', 'Janela de corte alinhada com a Chefia para amanhã às 13h30.', DATE_SUB(NOW(), INTERVAL 2 HOUR)),
+(@task2, '3S Santos', 'Levantadas 6 estações offline no console central.', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(@task3, 'CB Ferreira', 'Aguardando chegada do kit de manutenção solicitado ao almoxarifado.', DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(@task4, '3S Almeida', 'Backup verificado sem erros. Hash de integridade validado.', DATE_SUB(NOW(), INTERVAL 4 HOUR));
 
 INSERT INTO `contacts` (`name`, `sector`, `extension`, `phone`, `notes`, `is_favorite`) VALUES
 -- COMANDO
