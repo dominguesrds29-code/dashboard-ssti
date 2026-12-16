@@ -209,7 +209,7 @@
                         </div>
                         ${eventsHtml}
                         <form class="quick-event-form edit-only" data-task-id="${task.id}">
-                            <input type="text" class="input input-sm author-input" name="author" placeholder="Militar (ex: 3S Silva)" value="${escapeHtml(localStorage.getItem('ssti_last_author') || '')}">
+                            <input type="text" class="input input-sm author-input" name="author" placeholder="Militar (ex: 3S Silva)" value="${escapeHtml(localStorage.getItem('ssti_last_author') || window.CURRENT_USER_NAME || '')}">
                             <input type="text" class="input input-sm" name="event_text" placeholder="Registrar novo evento/atualização..." required>
                             <button type="submit" class="btn btn-sm btn-primary">Registrar</button>
                         </form>

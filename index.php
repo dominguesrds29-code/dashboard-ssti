@@ -1,5 +1,10 @@
 <?php
 declare(strict_types=1);
+
+require_once __DIR__ . '/auth.php';
+requireAuth();
+
+$currentUser = getCurrentUser();
 ?><!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -39,6 +44,13 @@ declare(strict_types=1);
                 <button type="button" class="btn-header btn-header-primary edit-only" id="btn-new-task">
                     <span>+ Nova Tarefa</span>
                 </button>
+            </div>
+
+            <div class="header-divider"></div>
+
+            <div class="user-pill" title="<?= htmlspecialchars(($currentUser['secao'] ?? 'SSTI') . (!empty($currentUser['saram']) ? ' • SARAM ' . $currentUser['saram'] : ''), ENT_QUOTES, 'UTF-8') ?>">
+                <span class="user-name"><?= htmlspecialchars($currentUser['nome'] ?? 'Militar', ENT_QUOTES, 'UTF-8') ?></span>
+                <a href="logout.php" class="btn-logout" title="Sair do Painel">Sair</a>
             </div>
         </div>
     </header>
@@ -148,6 +160,9 @@ declare(strict_types=1);
 
     <div id="toast-container" class="toast-container"></div>
 
+    <script>
+        window.CURRENT_USER_NAME = <?= json_encode($currentUser['nome'] ?? '', JSON_UNESCAPED_UNICODE) ?>;
+    </script>
     <script src="assets/js/app.js"></script>
 </body>
 </html>
