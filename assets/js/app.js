@@ -728,7 +728,7 @@
     setInterval(updateClock, 1000);
     loadDashboard(false);
 
-    // Auto-atualização silenciosa direto da base a cada 2 minutos (120.000 ms) sem recarregar a página
+    // Auto-atualização silenciosa direto da base a cada 60 segundos (60.000 ms) sem recarregar a página
     setInterval(() => {
         const modalOpen = !$('#modal-backdrop').classList.contains('hidden');
         const activeTag = document.activeElement?.tagName;
@@ -736,5 +736,5 @@
         if (!modalOpen && !typing) {
             loadDashboard(true);
         }
-    }, 120000);
+    }, 60000);
 })();
